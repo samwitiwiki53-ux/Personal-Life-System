@@ -1,13 +1,14 @@
 package com.lifesystem.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
-import javafx.scene.Node;
-import javafx.event.ActionEvent;
+import javafx.stage.Stage;
 
 public class HubController {
 
@@ -18,61 +19,54 @@ public class HubController {
         lblWelcome.setText("Welcome, SAMWITIWIKI");
     }
 
-    // Open Tenant Management
     @FXML
     private void openTenants(ActionEvent event) {
-        openModule("/fxml/tenants.fxml", 
+        openModule("/fxml/tenants.fxml",
                    "Tenant Management", event);
     }
 
-    // Open Wealth Management
     @FXML
     private void openWealth(ActionEvent event) {
         openModule("/fxml/wealth.fxml",
                    "Wealth Management", event);
     }
 
-    // Open Shop Management
     @FXML
     private void openShop(ActionEvent event) {
         openModule("/fxml/shop.fxml",
                    "Shop Management", event);
     }
 
-    // Open Vehicle Management
     @FXML
     private void openVehicles(ActionEvent event) {
         openModule("/fxml/vehicles.fxml",
                    "Vehicle Management", event);
     }
 
-    // Open Farm Management
     @FXML
     private void openFarm(ActionEvent event) {
         openModule("/fxml/farm.fxml",
                    "Farm Management", event);
     }
 
-    // Open Student Management
     @FXML
     private void openStudents(ActionEvent event) {
         openModule("/fxml/students.fxml",
                    "Student Management", event);
     }
 
-    // Open Health Management
     @FXML
     private void openHealth(ActionEvent event) {
         openModule("/fxml/health.fxml",
                    "Health Management", event);
     }
 
-    // Logout back to login screen
     @FXML
     private void handleLogout(ActionEvent event) {
         try {
             Parent root = FXMLLoader.load(
-                getClass().getResource("/fxml/login.fxml"));
+                getClass().getResource(
+                    "/fxml/login.fxml"));
             Stage stage = (Stage)((Node) event
                 .getSource()).getScene().getWindow();
             stage.setScene(new Scene(root, 900, 600));
@@ -84,20 +78,51 @@ public class HubController {
         }
     }
 
-    // Reusable method to open any module
-    private void openModule(String fxmlPath, 
+    private void openModule(String fxmlPath,
                             String title,
                             ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(
-                getClass().getResource(fxmlPath));
-            Stage stage = new Stage();
+            System.out.println(
+                "Opening module: " + fxmlPath);
+
+            java.net.URL url = getClass()
+                .getResource(fxmlPath);
+
+            if (url == null) {
+                System.out.println(
+                    "ERROR: " + fxmlPath +
+                    " not found!");
+                Alert alert = new Alert(
+                    Alert.AlertType.INFORMATION);
+                alert.setTitle("Coming Soon");
+                alert.setHeaderText(null);
+                alert.setContentText(
+                    title + " module is not " +
+                    "built yet. Coming soon!");
+                alert.showAndWait();
+                return;
+            }
+
+            Parent root = FXMLLoader.load(url);
+            Stage stage = (Stage)((Node) event
+                .getSource()).getScene().getWindow();
+            stage.setScene(
+                new Scene(root, 1100, 680));
             stage.setTitle(title);
-            stage.setScene(new Scene(root, 1000, 650));
             stage.show();
+
         } catch (Exception e) {
-            System.out.println(title + 
-                " module not built yet.");
+            System.out.println(
+                "Error: " + e.getMessage());
+            e.printStackTrace();
+            Alert alert = new Alert(
+                Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText(
+                "Error loading " + title +
+                ":\n" + e.getMessage());
+            alert.showAndWait();
         }
     }
 }

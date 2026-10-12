@@ -1,6 +1,7 @@
 module com.lifesystem {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.graphics;
     requires org.mongodb.driver.sync.client;
     requires org.mongodb.driver.core;
     requires org.mongodb.bson;

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Button?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/17"
+      fx:controller="com.lifesystem.controllers.AddTransactionController"
+      spacing="0"
+      style="-fx-background-color: #F0F4F8;">
+
+    <!-- Header -->
+    <HBox style="-fx-background-color: #27AE60;
+                 -fx-padding: 14 20;"
+          alignment="CENTER_LEFT">
+        <Label fx:id="lblTitle"
+               text="➕  Add Transaction"
+               style="-fx-font-size: 16;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Form -->
+    <VBox spacing="14"
+          style="-fx-padding: 20;">
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Transaction Type *"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cboType"
+                      prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Category *"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cboCategory"
+                      prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Amount (UGX) *"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtAmount"
+                       promptText="e.g. 500000"
+                       prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Date *"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <DatePicker fx:id="dpDate"
+                        prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Description"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtDescription"
+                       promptText="Brief description"
+                       prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Person Name"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtPersonName"
+                       promptText="Name (for debts and payments)"
+                       prefWidth="260"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Status"
+                   prefWidth="160"
+                   style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cboStatus"
+                      prefWidth="260"/>
+        </HBox>
+
+        <!-- Buttons -->
+        <HBox spacing="12"
+              alignment="CENTER"
+              style="-fx-padding: 10 0 0 0;">
+            <Button text="💾  Save Transaction"
+                    onAction="#handleSave"
+                    prefWidth="180"
+                    prefHeight="40"
+                    style="-fx-background-color: #27AE60;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;"/>
+            <Button text="Cancel"
+                    onAction="#handleCancel"
+                    prefWidth="100"
+                    prefHeight="40"
+                    style="-fx-background-color: #C0392B;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
