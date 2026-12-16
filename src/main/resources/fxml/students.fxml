@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.lifesystem.controllers.StudentController"
+            style="-fx-background-color: #F0F3F8;">
+
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #2980B9;">
+                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+                <Button text="← Back to Hub" onAction="#goBackToHub"/>
+                <Label text="Student Management"
+                       style="-fx-text-fill: white; -fx-font-size: 22; -fx-font-weight: bold;"/>
+            </HBox>
+            <HBox spacing="30" alignment="CENTER_LEFT">
+                <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+                <Label fx:id="lblCount" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblExpected" style="-fx-font-size: 14;"/>
+                <Label fx:id="lblCollected" style="-fx-font-size: 14; -fx-text-fill: #27AE60;"/>
+                <Label fx:id="lblOutstanding" style="-fx-font-size: 14; -fx-text-fill: #C0392B;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ========== GUARDIANS TAB ========== -->
+            <Tab text="Guardians / Parents">
+                <BorderPane>
+                    <center>
+                        <VBox spacing="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="15"/></padding>
+                            <Label text="Parents and guardians" style="-fx-font-weight: bold;"/>
+                            <TableView fx:id="tblGuardians" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colGName" text="Name" prefWidth="140"/>
+                                    <TableColumn fx:id="colGType" text="Type" prefWidth="80"/>
+                                    <TableColumn fx:id="colGPhone" text="Phone" prefWidth="100"/>
+                                    <TableColumn fx:id="colGEmail" text="Email" prefWidth="130"/>
+                                    <TableColumn fx:id="colGJob" text="Occupation" prefWidth="100"/>
+                                    <TableColumn fx:id="colGChildren" text="Children" prefWidth="65"/>
+                                </columns>
+                            </TableView>
+                            <Label fx:id="lblFamilySummary" style="-fx-font-weight: bold;"/>
+                            <TableView fx:id="tblChildren" prefHeight="170">
+                                <columns>
+                                    <TableColumn fx:id="colCName" text="Child" prefWidth="130"/>
+                                    <TableColumn fx:id="colCSchool" text="School" prefWidth="150"/>
+                                    <TableColumn fx:id="colCLevel" text="Level" prefWidth="80"/>
+                                    <TableColumn fx:id="colCClass" text="Class/Year" prefWidth="80"/>
+                                    <TableColumn fx:id="colCBalance" text="Balance" prefWidth="90"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </center>
+                    <right>
+                        <VBox spacing="8" prefWidth="280" style="-fx-background-color: white;">
+                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                            <Label text="Parent / Guardian Details" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtGName" promptText="Full name"/>
+                            <ComboBox fx:id="cboGType" promptText="Type (Father, Mother...)" maxWidth="Infinity"/>
+                            <TextField fx:id="txtGPhone" promptText="Phone number"/>
+                            <TextField fx:id="txtGEmail" promptText="Email"/>
+                            <TextField fx:id="txtGJob" promptText="Occupation"/>
+                            <TextField fx:id="txtGAddress" promptText="Address"/>
+                            <Label fx:id="lblGError" style="-fx-text-fill: #E74C3C; -fx-font-size: 12;" wrapText="true"/>
+                            <HBox spacing="8">
+                                <Button text="Save New" onAction="#handleGSave"
+                                        style="-fx-background-color: #27AE60; -fx-text-fill: white;"/>
+                                <Button text="Update" onAction="#handleGUpdate"
+                                        style="-fx-background-color: #2980B9; -fx-text-fill: white;"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <Button text="Delete" onAction="#handleGDelete"
+                                        style="-fx-background-color: #C0392B; -fx-text-fill: white;"/>
+                                <Button text="Clear" onAction="#clearGuardianForm"/>
+                            </HBox>
+                        </VBox>
+                    </right>
+                </BorderPane>
+            </Tab>
+
+            <!-- ========== STUDENTS TAB ========== -->
+            <Tab text="Students">
+                <BorderPane>
+                    <center>
+                        <VBox spacing="8">
+                            <padding><Insets top="10" right="10" bottom="10" left="15"/></padding>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtSearch" promptText="Search by name, school or reg no"
+                                           HBox.hgrow="ALWAYS" onKeyReleased="#handleSearch"/>
+                                <Button text="Show All" onAction="#loadAll"/>
+                            </HBox>
+                            <TableView fx:id="tblStudents" VBox.vgrow="ALWAYS">
+                                <columns>
+                                    <TableColumn fx:id="colName" text="Student" prefWidth="130"/>
+                                    <TableColumn fx:id="colGuardian" text="Guardian" prefWidth="120"/>
+                                    <TableColumn fx:id="colSchool" text="School" prefWidth="130"/>
+                                    <TableColumn fx:id="colLevel" text="Level" prefWidth="75"/>
+                                    <TableColumn fx:id="colClass" text="Class/Year" prefWidth="75"/>
+                                    <TableColumn fx:id="colBalance" text="Balance" prefWidth="85"/>
+                                    <TableColumn fx:id="colStatus" text="Status" prefWidth="75"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </center>
+                    <right>
+                        <VBox spacing="8" prefWidth="280" style="-fx-background-color: white;">
+                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                            <Label text="Student Details" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtName" promptText="Student full name"/>
+                            <ComboBox fx:id="cboGuardian" promptText="Parent / Guardian" maxWidth="Infinity"/>
+                            <ComboBox fx:id="cboRelation" promptText="Relation (Son, Daughter...)" maxWidth="Infinity"/>
+                            <TextField fx:id="txtSchool" promptText="School name"/>
+                            <ComboBox fx:id="cboLevel" promptText="Level" maxWidth="Infinity"/>
+                            <ComboBox fx:id="cboClass" promptText="Class / Year" maxWidth="Infinity"/>
+                            <TextField fx:id="txtRegNo" promptText="Reg / Student no (optional)"/>
+                            <TextField fx:id="txtFeesTotal" promptText="Total fees (UGX)"/>
+                            <TextField fx:id="txtFeesPaid" promptText="Fees paid (UGX)"/>
+                            <ComboBox fx:id="cboStatus" promptText="Status" maxWidth="Infinity"/>
+                            <Label fx:id="lblError" style="-fx-text-fill: #E74C3C; -fx-font-size: 12;" wrapText="true"/>
+                            <HBox spacing="8">
+                                <Button text="Save New" onAction="#handleSave"
+                                        style="-fx-background-color: #27AE60; -fx-text-fill: white;"/>
+                                <Button text="Update" onAction="#handleUpdate"
+                                        style="-fx-background-color: #2980B9; -fx-text-fill: white;"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <Button text="Delete" onAction="#handleDelete"
+                                        style="-fx-background-color: #C0392B; -fx-text-fill: white;"/>
+                                <Button text="Clear" onAction="#clearForm"/>
+                            </HBox>
+                        </VBox>
+                    </right>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
