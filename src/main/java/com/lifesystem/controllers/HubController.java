@@ -16,7 +16,7 @@ public class HubController {
 
     @FXML
     public void initialize() {
-        lblWelcome.setText("Welcome, SAMWITIWIKI");
+        lblWelcome.setText("Welcome, " + Session.getFullName());
     }
 
     @FXML

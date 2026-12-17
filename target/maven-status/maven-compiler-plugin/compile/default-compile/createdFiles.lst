@@ -2,9 +2,11 @@ com\lifesystem\models\Student.class
 com\lifesystem\controllers\VehicleController.class
 com\lifesystem\controllers\CrudKit$Section.class
 com\lifesystem\models\Payment.class
+com\lifesystem\database\PasswordUtil.class
 com\lifesystem\controllers\WealthController.class
 com\lifesystem\controllers\StudentController$1.class
 com\lifesystem\models\WealthTransaction.class
+com\lifesystem\database\UserDAO.class
 com\lifesystem\controllers\FarmController.class
 com\lifesystem\controllers\CrudKit$Field.class
 com\lifesystem\controllers\HubController.class
@@ -24,6 +26,7 @@ com\lifesystem\models\Tenant.class
 com\lifesystem\database\TenantDAO.class
 com\lifesystem\database\HealthDAO.class
 com\lifesystem\controllers\HealthController.class
+com\lifesystem\controllers\Session.class
 com\lifesystem\controllers\StudentController.class
 com\lifesystem\controllers\CrudKit.class
 com\lifesystem\controllers\PaymentHistoryController.class

@@ -36,6 +36,8 @@
                    -fx-font-weight: bold;
                    -fx-padding: 10 20;
                    -fx-cursor: hand;"/>
+                   <Button text="Change password" onAction="#handleChangePassword"
+        style="-fx-background-color: transparent; -fx-text-fill: #2980B9; -fx-cursor: hand; -fx-underline: true;"/>
 
     <Label fx:id="lblError"
            style="-fx-text-fill: #E74C3C; -fx-font-size: 12;"/>
