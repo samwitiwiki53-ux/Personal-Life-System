@@ -12,6 +12,8 @@ import org.bson.types.ObjectId;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -104,6 +106,8 @@ public class CrudKit {
         String sortKey; boolean desc, noUpdate;
         Function<Document, String> beforeInsert;
         Consumer<Document> afterInsert, afterDelete;
+        BiFunction<Document, Document, String> beforeUpdate;
+        BiConsumer<Document, Document> afterUpdate;
 
         Section(String collection, String title, List<Field> fields, String... columns) {
             this.collection = collection; this.title = title;
@@ -120,6 +124,8 @@ public class CrudKit {
         public Section beforeInsert(Function<Document, String> f) { beforeInsert = f; return this; }
         public Section afterInsert(Consumer<Document> c) { afterInsert = c; return this; }
         public Section afterDelete(Consumer<Document> c) { afterDelete = c; return this; }
+        public Section beforeUpdate(BiFunction<Document, Document, String> f) { beforeUpdate = f; return this; }
+        public Section afterUpdate(BiConsumer<Document, Document> c) { afterUpdate = c; return this; }
 
         Field find(String key) {
             for (Field f : fields) if (f.key.equals(key)) return f;
@@ -323,7 +329,12 @@ public class CrudKit {
             if (sel == null) { error.setText("Select a row in the table first."); return; }
             Document d = read();
             if (d == null) return;
+            if (beforeUpdate != null) {
+                String err = beforeUpdate.apply(sel, d);
+                if (err != null) { error.setText(err); return; }
+            }
             dao.update(sel.getObjectId("_id"), d);
+            if (afterUpdate != null) afterUpdate.accept(sel, d);
             clear();
             refreshAll();
         }

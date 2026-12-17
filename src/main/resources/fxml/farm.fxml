@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.lifesystem.controllers.FarmController"
+            style="-fx-background-color: #F0F3F8;">
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #16A085;">
+                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+                <Button text="← Back to Hub" onAction="#goBackToHub"/>
+                <Label text="Farm Management"
+                       style="-fx-text-fill: white; -fx-font-size: 22; -fx-font-weight: bold;"/>
+            </HBox>
+            <HBox spacing="24" alignment="CENTER_LEFT">
+                <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+                <Label fx:id="lblFarmers" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblListings" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblPending" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblStockValue" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblSold" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label fx:id="lblExpenses" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"/>
+    </center>
+</BorderPane>
