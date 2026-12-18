@@ -16,9 +16,28 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
+import javafx.geometry.Insets;
+import javafx.scene.layout.*;
+import com.lifesystem.database.HealthDAO;
+import org.bson.Document;
+import java.time.LocalDate;
 import java.util.*;
 
 public class StudentController {
+
+    @FXML private TabPane tabs;
+    private static final String PAYMENTS = "student_payments";
+    private final HealthDAO pdao = new HealthDAO(PAYMENTS);
+    private final TableView<Document> tblPayments = new TableView<>();
+    private final ComboBox<Student> cboPayStudent = new ComboBox<>();
+    private final ComboBox<String> cboPayTerm = new ComboBox<>();
+    private final DatePicker dpPayDate = new DatePicker();
+    private final TextField txtPayAmount = new TextField();
+    private final ComboBox<String> cboPayMethod = new ComboBox<>();
+    private final TextField txtPayReceipt = new TextField();
+    private final TextField txtPayNote = new TextField();
+    private final Label lblPayBalance = new Label("Pick a student to see the balance.");
+    private final Label lblPayError = new Label();
 
     // header summary
     @FXML private Label lblCount, lblExpected, lblCollected, lblOutstanding;
@@ -83,6 +102,7 @@ public class StudentController {
             if (s != null) fillStudentForm(s);
         });
 
+        buildPaymentsTab();
         refreshAll();
     }
 
@@ -150,6 +170,7 @@ public class StudentController {
         lblFamilySummary.setText("Select a guardian to see their children.");
 
         showStudents(allStudents);
+        reloadPayments();
 
         double expected = 0, collected = 0;
         for (Student s : allStudents) {
@@ -336,6 +357,11 @@ public class StudentController {
     private void handleDelete() {
         Student sel = tblStudents.getSelectionModel().getSelectedItem();
         if (sel == null) { lblError.setText("Select a student in the table first."); return; }
+        long pays = pdao.countWhere("studentId", sel.getId());
+        if (pays > 0) {
+            lblError.setText("Cannot delete: " + pays + " fee payment(s) are recorded for this student. Delete those first.");
+            return;
+        }
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Delete " + sel.getFullName() + "?");
         confirm.setHeaderText(null);
         confirm.showAndWait().ifPresent(r -> {
@@ -354,6 +380,184 @@ public class StudentController {
         cboStatus.setValue("Active");
         lblError.setText("");
         tblStudents.getSelectionModel().clearSelection();
+    }
+
+    // ================= FEE PAYMENTS TAB =================
+    private Student studentById(org.bson.types.ObjectId id) {
+        for (Student s : allStudents) if (s.getId() != null && s.getId().equals(id)) return s;
+        return null;
+    }
+
+    private void buildPaymentsTab() {
+        String[][] cols = {
+            {"student", "Student"}, {"term", "Term / semester"}, {"date", "Date"},
+            {"amount", "Amount (UGX)"}, {"method", "Method"}, {"receipt", "Receipt no."}, {"note", "Note"}};
+        for (String[] c : cols) {
+            TableColumn<Document, String> col = new TableColumn<>(c[1]);
+            col.setCellValueFactory(x -> {
+                Document d = x.getValue();
+                String v;
+                if (c[0].equals("student")) {
+                    Student st = studentById(d.getObjectId("studentId"));
+                    v = st == null ? "-" : st.getFullName();
+                } else if (c[0].equals("amount")) {
+                    Object a = d.get("amount");
+                    v = String.format("%,.0f", a instanceof Number ? ((Number) a).doubleValue() : 0);
+                } else {
+                    v = d.get(c[0]) == null ? "" : d.get(c[0]).toString();
+                }
+                return new SimpleStringProperty(v);
+            });
+            col.setPrefWidth(110);
+            tblPayments.getColumns().add(col);
+        }
+        tblPayments.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tblPayments.setPlaceholder(new Label("No fee payments recorded yet."));
+
+        cboPayStudent.setConverter(new StringConverter<Student>() {
+            public String toString(Student s) {
+                return s == null ? "" : s.getFullName() + " - " + s.getSchool();
+            }
+            public Student fromString(String s) { return null; }
+        });
+        cboPayStudent.valueProperty().addListener((o, a, s) -> showPayBalance(s));
+        cboPayTerm.getItems().addAll("Term 1", "Term 2", "Term 3", "Semester 1", "Semester 2",
+            "Full year", "Registration / admission", "Other");
+        cboPayMethod.setEditable(true);
+        cboPayMethod.getItems().addAll("Cash", "Mobile Money", "Bank deposit", "Cheque", "Bank slip");
+        txtPayAmount.setPromptText("e.g. 300000");
+        txtPayReceipt.setPromptText("Receipt / slip number");
+        txtPayNote.setPromptText("Optional note");
+        for (Control c : new Control[]{cboPayStudent, cboPayTerm, cboPayMethod, dpPayDate})
+            ((Region) c).setMaxWidth(Double.MAX_VALUE);
+
+        VBox form = new VBox(6);
+        form.setPadding(new Insets(15, 15, 8, 15));
+        form.setStyle("-fx-background-color: white;");
+        Label head = new Label("Record fee payment");
+        head.getStyleClass().add("form-heading");
+        form.getChildren().add(head);
+        String[] labels = {"Student *", "Term / semester *", "Date *", "Amount paid (UGX) *",
+            "Method", "Receipt / slip no.", "Note"};
+        Node[] nodes = {cboPayStudent, cboPayTerm, dpPayDate, txtPayAmount, cboPayMethod, txtPayReceipt, txtPayNote};
+        for (int i = 0; i < labels.length; i++) {
+            Label l = new Label(labels[i]);
+            l.getStyleClass().add("form-label");
+            form.getChildren().addAll(l, nodes[i]);
+            if (i == 0) {
+                lblPayBalance.getStyleClass().add("form-label");
+                lblPayBalance.setWrapText(true);
+                form.getChildren().add(lblPayBalance);
+            }
+        }
+        ScrollPane sp = new ScrollPane(form);
+        sp.setFitToWidth(true);
+        sp.setStyle("-fx-background-color: white;");
+        VBox.setVgrow(sp, Priority.ALWAYS);
+
+        lblPayError.getStyleClass().add("form-error");
+        lblPayError.setWrapText(true);
+        Button save = new Button("Record Payment");
+        save.getStyleClass().add("btn-solid");
+        save.setOnAction(e -> handlePaySave());
+        Button del = new Button("Delete");
+        del.getStyleClass().add("btn-danger");
+        del.setOnAction(e -> handlePayDelete());
+        Button clr = new Button("Clear");
+        clr.setOnAction(e -> clearPayForm());
+        FlowPane buttons = new FlowPane(8, 8, save, del, clr);
+        VBox footer = new VBox(6, lblPayError, buttons);
+        footer.getStyleClass().add("form-footer");
+        VBox right = new VBox(sp, footer);
+        right.setPrefWidth(330);
+        right.setMinWidth(330);
+
+        BorderPane bp = new BorderPane();
+        BorderPane.setMargin(tblPayments, new Insets(10, 5, 10, 15));
+        bp.setCenter(tblPayments);
+        bp.setRight(right);
+        tabs.getTabs().add(new Tab("Fee Payments", bp));
+    }
+
+    private void showPayBalance(Student s) {
+        if (s == null) { lblPayBalance.setText("Pick a student to see the balance."); return; }
+        lblPayBalance.setText(String.format("Fees UGX %,.0f | Paid UGX %,.0f | Balance UGX %,.0f",
+            s.getFeesTotal(), s.getFeesPaid(), s.getBalance()));
+    }
+
+    private void reloadPayments() {
+        List<Document> list = pdao.getAll();
+        list.sort(Comparator.comparing((Document d) -> d.get("date") == null ? "" : d.get("date").toString()).reversed());
+        tblPayments.setItems(FXCollections.observableArrayList(list));
+        tblPayments.refresh();
+        Student keep = cboPayStudent.getValue();
+        cboPayStudent.getItems().setAll(allStudents);
+        if (keep != null) {
+            Student fresh = studentById(keep.getId());
+            cboPayStudent.setValue(fresh);
+            showPayBalance(fresh);
+        }
+    }
+
+    private void handlePaySave() {
+        lblPayError.setText("");
+        Student s = cboPayStudent.getValue();
+        if (s == null) { lblPayError.setText("Please choose a student."); return; }
+        if (cboPayTerm.getValue() == null) { lblPayError.setText("Please choose the term / semester."); return; }
+        if (dpPayDate.getValue() == null) { lblPayError.setText("Please choose the payment date."); return; }
+        double amount;
+        try { amount = Double.parseDouble(txtPayAmount.getText().trim()); }
+        catch (NumberFormatException e) { lblPayError.setText("Amount must be a number."); return; }
+        if (amount <= 0) { lblPayError.setText("Amount must be more than zero."); return; }
+        if (amount > s.getBalance() + 0.5) {
+            lblPayError.setText(String.format("Amount is more than the balance (UGX %,.0f).", s.getBalance()));
+            return;
+        }
+        Document d = new Document("studentId", s.getId())
+            .append("term", cboPayTerm.getValue())
+            .append("date", dpPayDate.getValue().toString())
+            .append("amount", amount)
+            .append("method", cboPayMethod.getEditor().getText().trim())
+            .append("receipt", txtPayReceipt.getText().trim())
+            .append("note", txtPayNote.getText().trim());
+        pdao.insert(d);
+        s.setFeesPaid(s.getFeesPaid() + amount);
+        sdao.update(s.getId(), s);
+        clearPayForm();
+        refreshAll();
+    }
+
+    private void handlePayDelete() {
+        Document sel = tblPayments.getSelectionModel().getSelectedItem();
+        if (sel == null) { lblPayError.setText("Select a payment in the table first."); return; }
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Delete this payment? The student's balance will go back up.");
+        confirm.setHeaderText(null);
+        confirm.showAndWait().ifPresent(r -> {
+            if (r != ButtonType.OK) return;
+            Student s = studentById(sel.getObjectId("studentId"));
+            Object a = sel.get("amount");
+            double amount = a instanceof Number ? ((Number) a).doubleValue() : 0;
+            if (s != null) {
+                s.setFeesPaid(Math.max(0, s.getFeesPaid() - amount));
+                sdao.update(s.getId(), s);
+            }
+            pdao.delete(sel.getObjectId("_id"));
+            clearPayForm();
+            refreshAll();
+        });
+    }
+
+    private void clearPayForm() {
+        cboPayStudent.setValue(null);
+        cboPayTerm.setValue(null);
+        dpPayDate.setValue(null);
+        txtPayAmount.clear();
+        cboPayMethod.setValue(null);
+        cboPayMethod.getEditor().clear();
+        txtPayReceipt.clear();
+        txtPayNote.clear();
+        lblPayError.setText("");
+        tblPayments.getSelectionModel().clearSelection();
     }
 
     @FXML

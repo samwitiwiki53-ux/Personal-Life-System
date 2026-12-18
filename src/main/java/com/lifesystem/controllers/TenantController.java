@@ -15,8 +15,14 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
+import org.bson.Document;
+import org.bson.types.ObjectId;
 
 public class TenantController {
 
@@ -31,6 +37,12 @@ public class TenantController {
     @FXML private Label lblTotalTenants;
     @FXML private Label lblTotalCollected;
     @FXML private TextField txtSearch;
+    @FXML private TableColumn<Tenant,String> colLeaseEnd, colRentStatus, colArrears;
+    @FXML private Label lblTotalOwed, lblEndingSoon;
+    @FXML private ComboBox<String> cboFilter;
+
+    // per tenant: {expected rent so far, paid so far}
+    private final Map<ObjectId, double[]> money = new HashMap<>();
 
     private TenantDAO dao = new TenantDAO();
     private ObservableList<Tenant> tenantList =
@@ -38,6 +50,9 @@ public class TenantController {
 
     @FXML
     public void initialize() {
+        cboFilter.getItems().addAll("All", "Active", "Owing rent",
+            "Leases ending soon", "Inactive");
+        cboFilter.setValue("All");
         setupTableColumns();
         loadTenants();
     }
@@ -65,39 +80,140 @@ public class TenantController {
         colStatus.setCellValueFactory(c ->
             new SimpleStringProperty(
                 c.getValue().getStatus()));
+        colLeaseEnd.setCellValueFactory(c -> {
+            String e = c.getValue().getLeaseEndDate();
+            return new SimpleStringProperty(e == null || e.isEmpty() ? "-" : e);
+        });
+        colRentStatus.setCellValueFactory(c ->
+            new SimpleStringProperty(rentStatus(c.getValue())));
+        colArrears.setCellValueFactory(c -> {
+            double a = arrears(c.getValue());
+            return new SimpleStringProperty(a > 0 ? String.format("UGX %,.0f", a) : "-");
+        });
+        colRentStatus.setCellFactory(col -> new TableCell<Tenant, String>() {
+            @Override protected void updateItem(String v, boolean empty) {
+                super.updateItem(v, empty);
+                if (empty || v == null) { setText(null); setStyle(""); return; }
+                setText(v);
+                String color = v.equals("Owing") ? "#DC2626"
+                    : v.equals("Paid up") || v.equals("Advance") ? "#15803D" : "#64748B";
+                setStyle("-fx-text-fill: " + color + "; -fx-font-weight: bold;");
+            }
+        });
+        colLeaseEnd.setCellFactory(col -> new TableCell<Tenant, String>() {
+            @Override protected void updateItem(String v, boolean empty) {
+                super.updateItem(v, empty);
+                if (empty || v == null) { setText(null); setStyle(""); return; }
+                setText(v);
+                Tenant t = getTableRow() == null ? null : getTableRow().getItem();
+                setStyle(t != null && endingSoon(t)
+                    ? "-fx-text-fill: #D97706; -fx-font-weight: bold;" : "");
+            }
+        });
+    }
+
+    // ---------- rent calculations ----------
+    private static LocalDate parse(String s) {
+        try { return s == null || s.isEmpty() ? null : LocalDate.parse(s); }
+        catch (Exception e) { return null; }
+    }
+
+    private boolean isActive(Tenant t) { return "Active".equals(t.getStatus()); }
+
+    // months of rent that have fallen due, counting the start month and the current month
+    private long monthsDue(Tenant t) {
+        LocalDate start = parse(t.getLeaseStartDate());
+        if (start == null) return 0;
+        LocalDate today = LocalDate.now();
+        LocalDate end = parse(t.getLeaseEndDate());
+        LocalDate until = (end != null && end.isBefore(today)) ? end : today;
+        if (until.isBefore(start)) return 0;
+        return ChronoUnit.MONTHS.between(start.withDayOfMonth(1), until.withDayOfMonth(1)) + 1;
+    }
+
+    private double arrears(Tenant t) {
+        if (!isActive(t) || t.getId() == null) return 0;
+        double[] m = money.get(t.getId());
+        if (m == null) return 0;
+        return Math.max(0, m[0] - m[1]);
+    }
+
+    private String rentStatus(Tenant t) {
+        if (!isActive(t)) return "-";
+        LocalDate start = parse(t.getLeaseStartDate());
+        if (start != null && start.isAfter(LocalDate.now())) return "Not started";
+        double[] m = money.get(t.getId());
+        if (m == null) return "-";
+        if (m[0] - m[1] > 0.5) return "Owing";
+        if (m[1] - m[0] > 0.5) return "Advance";
+        return "Paid up";
+    }
+
+    private boolean endingSoon(Tenant t) {
+        if (!isActive(t)) return false;
+        LocalDate end = parse(t.getLeaseEndDate());
+        return end != null && !end.isAfter(LocalDate.now().plusDays(30));
+    }
+
+    private void computeMoney(List<Tenant> all) {
+        money.clear();
+        for (Tenant t : all) {
+            if (t.getId() == null) continue;
+            double paid = 0;
+            for (Document p : dao.getTenantPayments(t.getId())) {
+                Object a = p.get("amountPaid");
+                if (a instanceof Number) paid += ((Number) a).doubleValue();
+            }
+            money.put(t.getId(), new double[]{monthsDue(t) * t.getMonthlyRent(), paid});
+        }
     }
 
     public void loadTenants() {
         tenantList.clear();
-        tenantList.addAll(dao.getAllTenants());
-        tblTenants.setItems(tenantList);
+        List<Tenant> all = dao.getAllTenants();
+        tenantList.addAll(all);
+        computeMoney(all);
         lblTotalTenants.setText(
             String.valueOf(tenantList.size()));
         double total = dao.getTotalCollected();
         lblTotalCollected.setText(
             String.format("UGX %,.0f", total));
+        double owed = 0;
+        int ending = 0;
+        for (Tenant t : all) {
+            owed += arrears(t);
+            if (endingSoon(t)) ending++;
+        }
+        lblTotalOwed.setText(String.format("UGX %,.0f", owed));
+        lblEndingSoon.setText(String.valueOf(ending));
+        applyFilter();
     }
 
+    // search box and the "Show" filter work together
     @FXML
-    private void searchTenants() {
-        String term = txtSearch.getText()
-            .toLowerCase().trim();
-        if (term.isEmpty()) {
-            tblTenants.setItems(tenantList);
-            return;
-        }
+    private void applyFilter() {
+        String term = txtSearch.getText().toLowerCase().trim();
+        String mode = cboFilter.getValue() == null ? "All" : cboFilter.getValue();
         List<Tenant> filtered = tenantList.stream()
-            .filter(t ->
-                t.getFullName().toLowerCase()
-                    .contains(term) ||
-                t.getUnitNumber().toLowerCase()
-                    .contains(term) ||
-                t.getPropertyType().toLowerCase()
-                    .contains(term))
+            .filter(t -> {
+                switch (mode) {
+                    case "Active":             return isActive(t);
+                    case "Inactive":           return !isActive(t);
+                    case "Owing rent":         return arrears(t) > 0;
+                    case "Leases ending soon": return endingSoon(t);
+                    default:                   return true;
+                }
+            })
+            .filter(t -> term.isEmpty()
+                || t.getFullName().toLowerCase().contains(term)
+                || str(t.getUnitNumber()).toLowerCase().contains(term)
+                || str(t.getPropertyType()).toLowerCase().contains(term))
             .collect(Collectors.toList());
-        tblTenants.setItems(
-            FXCollections.observableArrayList(filtered));
+        tblTenants.setItems(FXCollections.observableArrayList(filtered));
+        tblTenants.refresh();
     }
+
+    private static String str(String s) { return s == null ? "" : s; }
 
     @FXML
     private void openAddTenant() {

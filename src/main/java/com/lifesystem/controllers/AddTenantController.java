@@ -55,7 +55,7 @@ public class AddTenantController {
 
     public void loadTenantForEdit(Tenant t) {
         this.editingTenant = t;
-        lblTitle.setText("✏️  Edit Tenant");
+        lblTitle.setText("Edit Tenant");
         txtFirstName.setText(t.getFirstName());
         txtLastName.setText(t.getLastName());
         txtPhone.setText(t.getPhoneNumber());

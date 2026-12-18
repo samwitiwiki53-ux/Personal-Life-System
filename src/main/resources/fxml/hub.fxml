@@ -1,212 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.geometry.*?>
+<?import javafx.scene.layout.*?>
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.lifesystem.controllers.HubController"
-      spacing="0"
-      style="-fx-background-color: #F0F4F8;">
+      style="-fx-background-color: #F1F5F9;">
 
-    <!-- Header Bar -->
-    <HBox style="-fx-background-color: #1C4E80;
-                 -fx-padding: 15 20;"
-          alignment="CENTER_LEFT" spacing="20">
-
-        <Label text="🏠 Personal Life Management System"
-               style="-fx-font-size: 20;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
-
+    <!-- Header -->
+    <HBox styleClass="hub-header" alignment="CENTER_LEFT" spacing="14">
+        <Label text="🏠" styleClass="logo-mark"/>
+        <VBox spacing="1">
+            <Label text="Personal Life" styleClass="brand-title"/>
+            <Label text="Management System" styleClass="brand-sub"/>
+        </VBox>
         <Region HBox.hgrow="ALWAYS"/>
-
-        <Label fx:id="lblWelcome"
-               style="-fx-font-size: 13;
-                      -fx-text-fill: #AACCEE;"/>
-
-        <Button text="Logout"
-                onAction="#handleLogout"
-                style="-fx-background-color: #C0392B;
-                       -fx-text-fill: white;
-                       -fx-font-size: 12;
-                       -fx-padding: 6 14;
-                       -fx-cursor: hand;"/>
+        <Button styleClass="user-chip" onAction="#openAccount">
+            <graphic>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="👤" styleClass="avatar"/>
+                    <Label fx:id="lblWelcome" styleClass="user-name"/>
+                    <Label text="▾" styleClass="user-caret"/>
+                </HBox>
+            </graphic>
+        </Button>
+        <Button text="Logout" onAction="#handleLogout" styleClass="btn-ghost"/>
     </HBox>
 
-    <!-- Subtitle -->
-    <Label text="Select a module to get started"
-           style="-fx-font-size: 13;
-                  -fx-text-fill: #666666;
-                  -fx-padding: 16 20 8 20;"/>
+    <ScrollPane styleClass="hub-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+        <VBox spacing="6">
+            <padding><Insets top="34" right="32" bottom="10" left="32"/></padding>
 
-    <!-- Module Cards Grid -->
-    <GridPane hgap="16" vgap="16"
-              style="-fx-padding: 10 20 20 20;">
+            <!-- Greeting -->
+            <Label fx:id="lblGreeting" text="Welcome back" styleClass="hero-title"/>
+            <Label text="Choose a module to continue where you left off." styleClass="hero-sub"/>
+            <Label text="MODULES" styleClass="section-label">
+                <padding><Insets top="26" right="0" bottom="8" left="0"/></padding>
+            </Label>
 
-        <!-- Row 1 -->
-        <VBox GridPane.columnIndex="0"
-              GridPane.rowIndex="0"
-              style="-fx-background-color: #1C4E80;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🏠"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Tenant Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openTenants"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #1C4E80;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
+            <!-- Module cards -->
+            <FlowPane hgap="20" vgap="20">
+
+                <Button styleClass="module-card" onAction="#openTenants">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🏠" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(37,99,235,0.12); -fx-text-fill: #2563EB;"/>
+                            <Label text="Tenant Management" styleClass="card-title"/>
+                            <Label text="Properties, tenants, rent payments and receipts" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #2563EB;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openWealth">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="💰" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(5,150,105,0.12); -fx-text-fill: #059669;"/>
+                            <Label text="Wealth Management" styleClass="card-title"/>
+                            <Label text="Income, expenses, investments and debts" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #059669;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openShop">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🛒" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(234,88,12,0.12); -fx-text-fill: #EA580C;"/>
+                            <Label text="Shop Management" styleClass="card-title"/>
+                            <Label text="Products, sales, suppliers, stock and profit" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #EA580C;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openVehicles">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🚗" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(124,58,237,0.12); -fx-text-fill: #7C3AED;"/>
+                            <Label text="Vehicle Management" styleClass="card-title"/>
+                            <Label text="Transporters, vehicles, maintenance and delivery jobs" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #7C3AED;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openFarm">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🌾" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(13,148,136,0.12); -fx-text-fill: #0D9488;"/>
+                            <Label text="Farm Management" styleClass="card-title"/>
+                            <Label text="Farmers, produce, buyers' orders and expenses" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #0D9488;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openStudents">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🎓" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(2,132,199,0.12); -fx-text-fill: #0284C7;"/>
+                            <Label text="Student Management" styleClass="card-title"/>
+                            <Label text="Guardians, children, schools and school fees" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #0284C7;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+
+                <Button styleClass="module-card" onAction="#openHealth">
+                    <graphic>
+                        <VBox spacing="10" alignment="TOP_LEFT" prefWidth="196">
+                            <Label text="🏥" styleClass="icon-chip"
+                                   style="-fx-background-color: rgba(225,29,72,0.12); -fx-text-fill: #E11D48;"/>
+                            <Label text="Health Management" styleClass="card-title"/>
+                            <Label text="Family health, visits, medicines and appointments" styleClass="card-desc" wrapText="true"/>
+                            <Label text="Open  →" styleClass="card-open" style="-fx-text-fill: #E11D48;"/>
+                        </VBox>
+                    </graphic>
+                </Button>
+            </FlowPane>
+
         </VBox>
-
-        <VBox GridPane.columnIndex="1"
-              GridPane.rowIndex="0"
-              style="-fx-background-color: #27AE60;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="💰"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Wealth Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openWealth"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #27AE60;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-        <VBox GridPane.columnIndex="2"
-              GridPane.rowIndex="0"
-              style="-fx-background-color: #E67E22;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🛒"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Shop Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openShop"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #E67E22;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-        <VBox GridPane.columnIndex="3"
-              GridPane.rowIndex="0"
-              style="-fx-background-color: #8E44AD;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🚗"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Vehicle Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openVehicles"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #8E44AD;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-        <!-- Row 2 -->
-        <VBox GridPane.columnIndex="0"
-              GridPane.rowIndex="1"
-              style="-fx-background-color: #16A085;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🌾"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Farm Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openFarm"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #16A085;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-        <VBox GridPane.columnIndex="1"
-              GridPane.rowIndex="1"
-              style="-fx-background-color: #2980B9;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🎓"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Student Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openStudents"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #2980B9;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-        <VBox GridPane.columnIndex="2"
-              GridPane.rowIndex="1"
-              style="-fx-background-color: #C0392B;
-                     -fx-padding: 25;
-                     -fx-background-radius: 10;"
-              spacing="10" alignment="CENTER"
-              minWidth="180" minHeight="140">
-            <Label text="🏥"
-                   style="-fx-font-size: 36;"/>
-            <Label text="Health Management"
-                   style="-fx-font-size: 13;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;
-                          -fx-text-alignment: center;"/>
-            <Button text="Open"
-                    onAction="#openHealth"
-                    style="-fx-background-color: white;
-                           -fx-text-fill: #C0392B;
-                           -fx-font-weight: bold;
-                           -fx-padding: 5 20;
-                           -fx-cursor: hand;"/>
-        </VBox>
-
-    </GridPane>
-
+    </ScrollPane>
 </VBox>

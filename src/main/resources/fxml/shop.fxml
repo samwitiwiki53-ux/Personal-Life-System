@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.lifesystem.controllers.ShopController"
-            style="-fx-background-color: #F0F3F8;">
-    <top>
-        <VBox>
-            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #E67E22;">
-                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
-                <Button text="← Back to Hub" onAction="#goBackToHub"/>
-                <Label text="Shop Management"
-                       style="-fx-text-fill: white; -fx-font-size: 22; -fx-font-weight: bold;"/>
-            </HBox>
-            <HBox spacing="28" alignment="CENTER_LEFT">
-                <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
-                <Label fx:id="lblProducts" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblLow" style="-fx-font-size: 14; -fx-text-fill: #C0392B;"/>
-                <Label fx:id="lblStockValue" style="-fx-font-size: 14;"/>
-                <Label fx:id="lblSales" style="-fx-font-size: 14; -fx-text-fill: #2980B9;"/>
-                <Label fx:id="lblProfit" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #27AE60;"/>
-            </HBox>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.lifesystem.controllers.ShopController"
+      style="-fx-background-color: #F1F5F9;">
+
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="14">
+        <Button text="←  Hub" onAction="#goBackToHub" styleClass="btn-back"/>
+        <Label text="🛒" styleClass="icon-chip-sm"
+               style="-fx-background-color: rgba(234,88,12,0.12); -fx-text-fill: #EA580C;"/>
+        <VBox spacing="1">
+            <Label text="Shop Management" styleClass="page-title"/>
+            <Label text="Products, sales, suppliers, stock and profit" styleClass="page-sub"/>
         </VBox>
-    </top>
-    <center>
-        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"/>
-    </center>
-</BorderPane>
+    </HBox>
+
+    <FlowPane hgap="10" vgap="8">
+        <padding><Insets top="16" right="28" bottom="12" left="28"/></padding>
+        <Label fx:id="lblProducts" styleClass="stat-pill"/>
+        <Label fx:id="lblLow" styleClass="stat-pill"/>
+        <Label fx:id="lblStockValue" styleClass="stat-pill"/>
+        <Label fx:id="lblSales" styleClass="stat-pill"/>
+        <Label fx:id="lblProfit" styleClass="stat-pill"/>
+    </FlowPane>
+
+    <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"/>
+</VBox>

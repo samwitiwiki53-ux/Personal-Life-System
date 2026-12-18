@@ -4,6 +4,7 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.model.Indexes;
+import com.mongodb.client.model.Updates;
 import org.bson.Document;
 
 public class UserDAO {
@@ -45,5 +46,28 @@ public class UserDAO {
                 .append("salt", salt)
                 .append("passwordHash", PasswordUtil.hash(newPassword, salt))));
         return true;
+    }
+
+    /** Changes the name shown on the Hub (not the login name). */
+    public void changeFullName(String username, String fullName) {
+        users.updateOne(Filters.eq("username", username.toLowerCase()),
+            Updates.set("fullName", fullName));
+    }
+
+    /**
+     * Changes the login username. Needs the current password to confirm.
+     * Returns null when it worked, otherwise a message explaining what is wrong.
+     */
+    public String changeUsername(String current, String password, String newUsername) {
+        String nu = newUsername.trim().toLowerCase();
+        if (!nu.matches("[a-z0-9._]{3,20}")) {
+            return "Username must be 3-20 characters: letters, numbers, dot or underscore.";
+        }
+        if (nu.equals(current.toLowerCase())) return "That is already your username.";
+        Document u = authenticate(current, password);
+        if (u == null) return "Your current password is wrong.";
+        if (users.countDocuments(Filters.eq("username", nu)) > 0) return "That username is already taken.";
+        users.updateOne(Filters.eq("_id", u.getObjectId("_id")), Updates.set("username", nu));
+        return null;
     }
 }

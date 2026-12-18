@@ -140,54 +140,63 @@ public class CrudKit {
                     : new Field(key, spec.contains(":") ? spec.split(":")[1] : key, "auto", false);
                 TableColumn<Document, String> col = new TableColumn<>(f.label);
                 col.setCellValueFactory(c -> new SimpleStringProperty(display(c.getValue(), f)));
-                col.setPrefWidth(110);
+                col.setPrefWidth(Math.max(110, f.label.length() * 9 + 34));
                 table.getColumns().add(col);
             }
+            table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
             table.getSelectionModel().selectedItemProperty().addListener((o, a, d) -> {
                 if (d != null) fill(d);
             });
 
             VBox form = new VBox(6);
-            form.setPadding(new Insets(15));
+            form.setPadding(new Insets(15, 15, 8, 15));
             form.setStyle("-fx-background-color: white;");
             Label head = new Label(title + " - details");
-            head.setStyle("-fx-font-size: 16; -fx-font-weight: bold;");
+            head.getStyleClass().add("form-heading");
             form.getChildren().add(head);
             for (Field f : fields) {
                 Control c = makeControl(f);
                 inputs.put(f.key, c);
                 Label l = new Label(f.label + (f.required ? " *" : ""));
-                l.setStyle("-fx-font-size: 11; -fx-text-fill: #555;");
+                l.getStyleClass().add("form-label");
                 form.getChildren().addAll(l, c);
             }
-            error.setStyle("-fx-text-fill: #E74C3C; -fx-font-size: 12;");
+            error.getStyleClass().add("form-error");
             error.setWrapText(true);
 
             Button save = new Button("Save New");
-            save.setStyle("-fx-background-color: #27AE60; -fx-text-fill: white;");
+            save.getStyleClass().add("btn-solid");
             save.setOnAction(e -> save());
             Button delete = new Button("Delete");
-            delete.setStyle("-fx-background-color: #C0392B; -fx-text-fill: white;");
+            delete.getStyleClass().add("btn-danger");
             delete.setOnAction(e -> delete());
             Button clear = new Button("Clear");
             clear.setOnAction(e -> clear());
-            HBox row1 = new HBox(8, save);
+            FlowPane buttons = new FlowPane(8, 8);
+            buttons.getChildren().add(save);
             if (!noUpdate) {
                 Button update = new Button("Update");
-                update.setStyle("-fx-background-color: #2980B9; -fx-text-fill: white;");
                 update.setOnAction(e -> update());
-                row1.getChildren().add(update);
+                buttons.getChildren().add(update);
             }
-            form.getChildren().addAll(error, row1, new HBox(8, delete, clear));
+            buttons.getChildren().addAll(delete, clear);
 
             ScrollPane sp = new ScrollPane(form);
             sp.setFitToWidth(true);
-            sp.setPrefWidth(320);
+            sp.setStyle("-fx-background-color: white;");
+            VBox.setVgrow(sp, Priority.ALWAYS);
+
+            VBox footer = new VBox(6, error, buttons);
+            footer.getStyleClass().add("form-footer");
+
+            VBox right = new VBox(sp, footer);
+            right.setPrefWidth(330);
+            right.setMinWidth(330);
 
             BorderPane bp = new BorderPane();
             BorderPane.setMargin(table, new Insets(10, 5, 10, 15));
             bp.setCenter(table);
-            bp.setRight(sp);
+            bp.setRight(right);
             return new Tab(title, bp);
         }
 
@@ -198,8 +207,10 @@ public class CrudKit {
                     c = new DatePicker();
                     break;
                 case "combo":
+                case "ecombo":
                     ComboBox<String> cb = new ComboBox<>();
                     cb.getItems().addAll(f.options);
+                    if (f.type.equals("ecombo")) cb.setEditable(true);
                     c = cb;
                     break;
                 case "ref":
@@ -246,6 +257,10 @@ public class CrudKit {
                     case "combo":
                         ((ComboBox<String>) c).setValue(str(v).isEmpty() ? null : v.toString());
                         break;
+                    case "ecombo":
+                        ((ComboBox<String>) c).setValue(str(v).isEmpty() ? null : v.toString());
+                        ((ComboBox<String>) c).getEditor().setText(str(v));
+                        break;
                     case "ref":
                         ComboBox<Document> rc = (ComboBox<Document>) c;
                         rc.setValue(null);
@@ -279,6 +294,12 @@ public class CrudKit {
                         String v = ((ComboBox<String>) c).getValue();
                         if (v == null && f.required) return fail(f.label + " is required.");
                         doc.append(f.key, v == null ? "" : v);
+                        break;
+                    }
+                    case "ecombo": {
+                        String v = ((ComboBox<String>) c).getEditor().getText().trim();
+                        if (v.isEmpty() && f.required) return fail(f.label + " is required.");
+                        doc.append(f.key, v);
                         break;
                     }
                     case "ref": {
@@ -365,7 +386,10 @@ public class CrudKit {
             for (Control c : inputs.values()) {
                 if (c instanceof TextField) ((TextField) c).clear();
                 else if (c instanceof DatePicker) ((DatePicker) c).setValue(null);
-                else if (c instanceof ComboBox) ((ComboBox) c).setValue(null);
+                else if (c instanceof ComboBox) {
+                    ((ComboBox) c).setValue(null);
+                    if (((ComboBox) c).isEditable()) ((ComboBox) c).getEditor().clear();
+                }
             }
             error.setText("");
             table.getSelectionModel().clearSelection();

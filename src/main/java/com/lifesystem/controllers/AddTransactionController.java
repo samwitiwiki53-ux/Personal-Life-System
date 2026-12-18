@@ -94,7 +94,7 @@ public class AddTransactionController {
     public void loadForEdit(
             WealthTransaction t) {
         this.editingTransaction = t;
-        lblTitle.setText("✏️  Edit Transaction");
+        lblTitle.setText("Edit Transaction");
         cboType.setValue(t.getType());
         updateCategories();
         cboCategory.setValue(t.getCategory());

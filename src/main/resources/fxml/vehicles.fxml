@@ -1,31 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.lifesystem.controllers.VehicleController"
-            style="-fx-background-color: #F0F3F8;">
-    <top>
-        <VBox>
-            <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #8E44AD;">
-                <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
-                <Button text="← Back to Hub" onAction="#goBackToHub"/>
-                <Label text="Vehicle and Transport Management"
-                       style="-fx-text-fill: white; -fx-font-size: 22; -fx-font-weight: bold;"/>
-            </HBox>
-            <HBox spacing="24" alignment="CENTER_LEFT">
-                <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
-                <Label fx:id="lblOpen" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblAvailable" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblVehicles" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblDelivered" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblEarned" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label fx:id="lblMaint" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-            </HBox>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.lifesystem.controllers.VehicleController"
+      style="-fx-background-color: #F1F5F9;">
+
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="14">
+        <Button text="←  Hub" onAction="#goBackToHub" styleClass="btn-back"/>
+        <Label text="🚗" styleClass="icon-chip-sm"
+               style="-fx-background-color: rgba(124,58,237,0.12); -fx-text-fill: #7C3AED;"/>
+        <VBox spacing="1">
+            <Label text="Vehicle Management" styleClass="page-title"/>
+            <Label text="Transporters, vehicles, maintenance and delivery jobs" styleClass="page-sub"/>
         </VBox>
-    </top>
-    <center>
-        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"/>
-    </center>
-</BorderPane>
+    </HBox>
+
+    <FlowPane hgap="10" vgap="8">
+        <padding><Insets top="16" right="28" bottom="12" left="28"/></padding>
+        <Label fx:id="lblOpen" styleClass="stat-pill"/>
+        <Label fx:id="lblAvailable" styleClass="stat-pill"/>
+        <Label fx:id="lblVehicles" styleClass="stat-pill"/>
+        <Label fx:id="lblDelivered" styleClass="stat-pill"/>
+        <Label fx:id="lblEarned" styleClass="stat-pill"/>
+        <Label fx:id="lblMaint" styleClass="stat-pill"/>
+        <Label fx:id="lblFuel" styleClass="stat-pill"/>
+        <Label fx:id="lblAlerts" styleClass="stat-pill"/>
+    </FlowPane>
+
+    <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"/>
+</VBox>

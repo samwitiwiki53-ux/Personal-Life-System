@@ -1,115 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Button?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      xmlns="http://javafx.com/javafx/17"
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.lifesystem.controllers.AddTransactionController"
-      spacing="0"
-      style="-fx-background-color: #F0F4F8;">
+      styleClass="dialog-root">
 
-    <!-- Header -->
-    <HBox style="-fx-background-color: #27AE60;
-                 -fx-padding: 14 20;"
-          alignment="CENTER_LEFT">
-        <Label fx:id="lblTitle"
-               text="➕  Add Transaction"
-               style="-fx-font-size: 16;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
-    </HBox>
-
-    <!-- Form -->
-    <VBox spacing="14"
-          style="-fx-padding: 20;">
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Transaction Type *"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboType"
-                      prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Category *"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboCategory"
-                      prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Amount (UGX) *"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <TextField fx:id="txtAmount"
-                       promptText="e.g. 500000"
-                       prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Date *"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <DatePicker fx:id="dpDate"
-                        prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Description"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <TextField fx:id="txtDescription"
-                       promptText="Brief description"
-                       prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Person Name"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <TextField fx:id="txtPersonName"
-                       promptText="Name (for debts and payments)"
-                       prefWidth="260"/>
-        </HBox>
-
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Status"
-                   prefWidth="160"
-                   style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboStatus"
-                      prefWidth="260"/>
-        </HBox>
-
-        <!-- Buttons -->
-        <HBox spacing="12"
-              alignment="CENTER"
-              style="-fx-padding: 10 0 0 0;">
-            <Button text="💾  Save Transaction"
-                    onAction="#handleSave"
-                    prefWidth="180"
-                    prefHeight="40"
-                    style="-fx-background-color: #27AE60;
-                           -fx-text-fill: white;
-                           -fx-font-weight: bold;
-                           -fx-font-size: 13;
-                           -fx-cursor: hand;"/>
-            <Button text="Cancel"
-                    onAction="#handleCancel"
-                    prefWidth="100"
-                    prefHeight="40"
-                    style="-fx-background-color: #C0392B;
-                           -fx-text-fill: white;
-                           -fx-font-size: 13;
-                           -fx-cursor: hand;"/>
-        </HBox>
-
+    <VBox styleClass="dialog-head" spacing="2">
+        <Label fx:id="lblTitle" text="Add Transaction" styleClass="dialog-title"/>
+        <Label text="Fields marked * are required" styleClass="dialog-sub"/>
     </VBox>
 
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F8FAFC;">
+        <VBox styleClass="dialog-body">
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130" prefWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Transaction Type *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cboType" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Category *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cboCategory" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Amount (UGX) *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtAmount" promptText="e.g. 500000" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Date *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <DatePicker fx:id="dpDate" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Description" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtDescription" promptText="Brief description" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Person Name" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="txtPersonName" promptText="Name (for debts and payments)" GridPane.columnIndex="1" GridPane.rowIndex="5" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Status" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <ComboBox fx:id="cboStatus" GridPane.columnIndex="1" GridPane.rowIndex="6" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </GridPane>
+        </VBox>
+    </ScrollPane>
+
+    <HBox styleClass="dialog-foot" spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Save Transaction" onAction="#handleSave" styleClass="btn-solid"/>
+    </HBox>
 </VBox>

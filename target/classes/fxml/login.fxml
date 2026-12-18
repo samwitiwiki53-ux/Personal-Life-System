@@ -1,45 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.lifesystem.controllers.LoginController"
-      alignment="CENTER"
-      spacing="20"
-      style="-fx-background-color: #1C4E80; -fx-padding: 60;">
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.lifesystem.controllers.LoginController">
 
-    <Label text="Personal Life Management System"
-           style="-fx-font-size: 24; -fx-font-weight: bold;
-                  -fx-text-fill: white;"/>
+    <!-- Brand panel -->
+    <VBox styleClass="login-brand" spacing="14" alignment="CENTER_LEFT" prefWidth="420" minWidth="420">
+        <Label text="🏠" styleClass="login-logo"/>
+        <Label text="Personal Life&#10;Management System" styleClass="login-h1" wrapText="true"/>
+        <Label text="Everything you manage, in one place." styleClass="login-tag"/>
+        <VBox spacing="10">
+            <padding><Insets top="26" right="0" bottom="0" left="0"/></padding>
+            <Label text="✓   Tenants, rent and receipts" styleClass="login-point"/>
+            <Label text="✓   Income, expenses and wealth" styleClass="login-point"/>
+            <Label text="✓   Students, health and family" styleClass="login-point"/>
+            <Label text="✓   Shop, farm and transport" styleClass="login-point"/>
+        </VBox>
+    </VBox>
 
-    <Label text="Please log in to continue"
-           style="-fx-font-size: 14; -fx-text-fill: #AACCEE;"/>
+    <!-- Form panel -->
+    <VBox styleClass="login-form" spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+        <Label text="Welcome back" styleClass="login-title"/>
+        <Label text="Sign in to continue to your dashboard." styleClass="login-sub"/>
 
-    <TextField fx:id="txtUsername"
-               promptText="Username"
-               maxWidth="300"
-               style="-fx-font-size: 14; -fx-padding: 10;"/>
+        <Label text="Username" styleClass="field-label">
+            <padding><Insets top="22" right="0" bottom="0" left="0"/></padding>
+        </Label>
+        <TextField fx:id="txtUsername" promptText="Enter your username"/>
 
-    <PasswordField fx:id="txtPassword"
-                   promptText="Password"
-                   maxWidth="300"
-                   style="-fx-font-size: 14; -fx-padding: 10;"/>
+        <Label text="Password" styleClass="field-label">
+            <padding><Insets top="8" right="0" bottom="0" left="0"/></padding>
+        </Label>
+        <PasswordField fx:id="txtPassword" promptText="Enter your password" onAction="#handleLogin"/>
 
-    <Button fx:id="btnLogin"
-            text="Login"
-            maxWidth="300"
-            onAction="#handleLogin"
-            style="-fx-background-color: #27AE60;
-                   -fx-text-fill: white;
-                   -fx-font-size: 14;
-                   -fx-font-weight: bold;
-                   -fx-padding: 10 20;
-                   -fx-cursor: hand;"/>
-                   <Button text="Change password" onAction="#handleChangePassword"
-        style="-fx-background-color: transparent; -fx-text-fill: #2980B9; -fx-cursor: hand; -fx-underline: true;"/>
+        <Label fx:id="lblError" styleClass="error-text" wrapText="true"/>
 
-    <Label fx:id="lblError"
-           style="-fx-text-fill: #E74C3C; -fx-font-size: 12;"/>
+        <Button fx:id="btnLogin" text="Sign in" onAction="#handleLogin"
+                styleClass="btn-primary" maxWidth="Infinity"/>
 
-</VBox>
+        <Button text="Change password" onAction="#handleChangePassword" styleClass="link-button"/>
+    </VBox>
+</HBox>

@@ -6,169 +6,48 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.lifesystem.controllers.AddTenantController"
-      spacing="0"
-      style="-fx-background-color: #F0F4F8;">
+      styleClass="dialog-root">
 
-    <!-- Header -->
-    <HBox style="-fx-background-color: #1C4E80;
-                 -fx-padding: 14 20;"
-          alignment="CENTER_LEFT">
-        <Label fx:id="lblTitle"
-               text="➕  Add New Tenant"
-               style="-fx-font-size: 16;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
-    </HBox>
+    <VBox styleClass="dialog-head" spacing="2">
+        <Label fx:id="lblTitle" text="Add New Tenant" styleClass="dialog-title"/>
+        <Label text="Fields marked * are required" styleClass="dialog-sub"/>
+    </VBox>
 
-    <!-- Form Body -->
-    <ScrollPane fitToWidth="true"
-                VBox.vgrow="ALWAYS"
-                style="-fx-background-color: #F0F4F8;">
-        <VBox spacing="12"
-              style="-fx-padding: 20;">
-
-            <GridPane hgap="12" vgap="12">
-
-                <!-- First Name -->
-                <Label text="First Name *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="0"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtFirstName"
-                           promptText="Enter first name"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="0"
-                           prefWidth="280"/>
-
-                <!-- Last Name -->
-                <Label text="Last Name *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="1"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtLastName"
-                           promptText="Enter last name"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="1"
-                           prefWidth="280"/>
-
-                <!-- Phone -->
-                <Label text="Phone Number"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="2"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtPhone"
-                           promptText="e.g. 0700000000"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="2"/>
-
-                <!-- Email -->
-                <Label text="Email Address"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="3"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtEmail"
-                           promptText="email@example.com"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="3"/>
-
-                <!-- Unit Number -->
-                <Label text="Unit Number *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="4"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtUnit"
-                           promptText="e.g. A1, 001"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="4"/>
-
-                <!-- Property Type -->
-                <Label text="Property Type *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="5"
-                       style="-fx-font-weight: bold;"/>
-                <ComboBox fx:id="cboProperty"
-                          prefWidth="280"
-                          GridPane.columnIndex="1"
-                          GridPane.rowIndex="5"/>
-
-                <!-- Monthly Rent -->
-                <Label text="Monthly Rent (UGX) *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="6"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtRent"
-                           promptText="e.g. 200000"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="6"/>
-
-                <!-- National ID -->
-                <Label text="National ID"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="7"
-                       style="-fx-font-weight: bold;"/>
-                <TextField fx:id="txtNationalID"
-                           promptText="National ID number"
-                           GridPane.columnIndex="1"
-                           GridPane.rowIndex="7"/>
-
-                <!-- Lease Start -->
-                <Label text="Lease Start *"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="8"
-                       style="-fx-font-weight: bold;"/>
-                <DatePicker fx:id="dpLeaseStart"
-                            prefWidth="280"
-                            GridPane.columnIndex="1"
-                            GridPane.rowIndex="8"/>
-
-                <!-- Lease End -->
-                <Label text="Lease End"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="9"
-                       style="-fx-font-weight: bold;"/>
-                <DatePicker fx:id="dpLeaseEnd"
-                            prefWidth="280"
-                            GridPane.columnIndex="1"
-                            GridPane.rowIndex="9"/>
-
-                <!-- Status -->
-                <Label text="Status"
-                       GridPane.columnIndex="0"
-                       GridPane.rowIndex="10"
-                       style="-fx-font-weight: bold;"/>
-                <ComboBox fx:id="cboStatus"
-                          prefWidth="280"
-                          GridPane.columnIndex="1"
-                          GridPane.rowIndex="10"/>
-
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F8FAFC;">
+        <VBox styleClass="dialog-body">
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130" prefWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="First Name *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtFirstName" promptText="Enter first name" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Last Name *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtLastName" promptText="Enter last name" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Phone Number" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtPhone" promptText="e.g. 0700000000" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Email Address" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtEmail" promptText="email@example.com" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Unit Number *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtUnit" promptText="e.g. A1, 001" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Property Type *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <ComboBox fx:id="cboProperty" GridPane.columnIndex="1" GridPane.rowIndex="5" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Monthly Rent (UGX) *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <TextField fx:id="txtRent" promptText="e.g. 200000" GridPane.columnIndex="1" GridPane.rowIndex="6" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="National ID" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                <TextField fx:id="txtNationalID" promptText="National ID number" GridPane.columnIndex="1" GridPane.rowIndex="7" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Lease Start *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                <DatePicker fx:id="dpLeaseStart" GridPane.columnIndex="1" GridPane.rowIndex="8" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Lease End" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+                <DatePicker fx:id="dpLeaseEnd" GridPane.columnIndex="1" GridPane.rowIndex="9" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Status" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+                <ComboBox fx:id="cboStatus" GridPane.columnIndex="1" GridPane.rowIndex="10" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
             </GridPane>
-
-            <!-- Buttons -->
-            <HBox spacing="12"
-                  alignment="CENTER"
-                  style="-fx-padding: 10 0 0 0;">
-                <Button text="💾  Save Tenant"
-                        onAction="#handleSave"
-                        prefWidth="160"
-                        prefHeight="40"
-                        style="-fx-background-color:
-                               #27AE60;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;
-                               -fx-font-size: 13;
-                               -fx-cursor: hand;"/>
-                <Button text="Cancel"
-                        onAction="#handleCancel"
-                        prefWidth="100"
-                        prefHeight="40"
-                        style="-fx-background-color:
-                               #C0392B;
-                               -fx-text-fill: white;
-                               -fx-font-size: 13;
-                               -fx-cursor: hand;"/>
-            </HBox>
-
         </VBox>
     </ScrollPane>
 
+    <HBox styleClass="dialog-foot" spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Save Tenant" onAction="#handleSave" styleClass="btn-solid"/>
+    </HBox>
 </VBox>

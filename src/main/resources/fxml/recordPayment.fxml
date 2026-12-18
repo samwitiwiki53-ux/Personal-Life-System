@@ -1,58 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Button?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      xmlns="http://javafx.com/javafx/17"
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.lifesystem.controllers.RecordPaymentController"
-      spacing="15"
-      style="-fx-background-color: #F0F4F8;">
-    <HBox style="-fx-background-color: #27AE60; -fx-padding: 14 20;"
-          alignment="CENTER_LEFT">
-        <Label text="Record Payment"
-               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
-    </HBox>
-    <HBox style="-fx-background-color: #EBF5FB; -fx-padding: 10 20;">
-        <Label fx:id="lblTenantName" text="Tenant:"
-               style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1C4E80;"/>
-    </HBox>
-    <VBox spacing="12" style="-fx-padding: 20;">
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Amount Paid (UGX):" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <TextField fx:id="txtAmount" promptText="e.g. 200000" prefWidth="240"/>
-        </HBox>
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Payment Date:" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <DatePicker fx:id="dpPaymentDate" prefWidth="240"/>
-        </HBox>
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Payment Method:" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboMethod" prefWidth="240"/>
-        </HBox>
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Month:" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboMonth" prefWidth="160"/>
-        </HBox>
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Year:" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <ComboBox fx:id="cboYear" prefWidth="100"/>
-        </HBox>
-        <HBox spacing="15" alignment="CENTER_LEFT">
-            <Label text="Notes:" prefWidth="160" style="-fx-font-weight: bold;"/>
-            <TextArea fx:id="txtNotes" prefWidth="240" prefHeight="70" promptText="Optional notes..."/>
-        </HBox>
-        <HBox spacing="12" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
-            <Button text="Save and Print Receipt" onAction="#handleSave"
-                    prefWidth="200" prefHeight="40"
-                    style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
-            <Button text="Cancel" onAction="#handleCancel"
-                    prefWidth="100" prefHeight="40"
-                    style="-fx-background-color: #C0392B; -fx-text-fill: white; -fx-cursor: hand;"/>
-        </HBox>
+      styleClass="dialog-root">
+
+    <VBox styleClass="dialog-head" spacing="2">
+        <Label text="Record Payment" styleClass="dialog-title"/>
+        <Label text="A receipt is shown after saving" styleClass="dialog-sub"/>
     </VBox>
+    <HBox styleClass="info-strip">
+        <Label fx:id="lblTenantName" text="Tenant:"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: #F8FAFC;">
+        <VBox styleClass="dialog-body">
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130" prefWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Amount Paid (UGX) *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtAmount" promptText="e.g. 200000" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Payment Date *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <DatePicker fx:id="dpPaymentDate" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Payment Method *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <ComboBox fx:id="cboMethod" GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Month *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <ComboBox fx:id="cboMonth" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Year *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <ComboBox fx:id="cboYear" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Label text="Notes" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextArea fx:id="txtNotes" prefHeight="70" promptText="Optional notes..." GridPane.columnIndex="1" GridPane.rowIndex="5" GridPane.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </GridPane>
+        </VBox>
+    </ScrollPane>
+
+    <HBox styleClass="dialog-foot" spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Save and Print Receipt" onAction="#handleSave" styleClass="btn-solid"/>
+    </HBox>
 </VBox>
